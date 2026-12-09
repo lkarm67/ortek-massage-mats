@@ -1,0 +1,111 @@
+
+.details {
+  padding: 80px 24px;
+  background-color: #f1f4ef;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 64px;
+}
+
+.content {
+  max-width: 540px;
+}
+
+.eyebrow {
+  margin-bottom: 16px;
+  color: var(--primary);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.title {
+  margin-bottom: 24px;
+  color: var(--foreground);
+  font-size: clamp(30px, 4vw, 44px);
+  line-height: 1.2;
+}
+
+.description {
+  margin-bottom: 28px;
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+.features {
+  display: grid;
+  gap: 14px;
+  margin: 0 0 32px;
+  padding: 0;
+  list-style: none;
+}
+
+.features li {
+  position: relative;
+  padding-left: 30px;
+  color: var(--foreground);
+  line-height: 1.5;
+}
+
+.features li::before {
+  position: absolute;
+  top: 0;
+  left: 0;
+  color: var(--primary);
+  content: "✓";
+  font-weight: 700;
+}
+
+.orderButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 0 30px;
+  border-radius: 8px;
+  background-color: var(--primary);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+
+.orderButton:hover {
+  background-color: var(--primary-dark);
+}
+
+.imageWrapper {
+  display: flex;
+  min-height: 420px;
+  align-items: center;
+  justify-content: center;
+  padding: 32px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background-color: var(--surface);
+  color: var(--muted);
+  text-align: center;
+}
+
+@media (max-width: 768px) {
+  .details {
+    padding: 56px 20px;
+  }
+
+  .container {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .imageWrapper {
+    min-height: 280px;
+  }
+}
