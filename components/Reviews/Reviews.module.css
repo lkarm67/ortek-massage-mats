@@ -1,0 +1,208 @@
+
+.section {
+  padding: 90px 24px;
+  background: #f8f7f2;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.heading {
+  max-width: 700px;
+  margin: 0 auto 48px;
+  text-align: center;
+}
+
+.eyebrow {
+  color: var(--primary);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+}
+
+.title {
+  margin: 16px 0 20px;
+  color: var(--foreground);
+  font-size: clamp(28px, 3vw, 40px);
+  line-height: 1.2;
+}
+
+.description {
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  align-items: stretch;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  padding: 28px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: 0 8px 24px rgba(40, 45, 40, 0.04);
+}
+
+.cardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.name {
+  margin-bottom: 5px;
+  color: var(--foreground);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.date {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.rating {
+  color: #e6b832;
+  font-size: 19px;
+  letter-spacing: 2px;
+  white-space: nowrap;
+}
+
+.reviewText {
+  margin-bottom: 22px;
+  color: #50564f;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.detail,
+.product {
+  margin-top: auto;
+  padding-top: 14px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.detail + .detail,
+.product {
+  margin-top: 10px;
+}
+
+.detail span,
+.product span {
+  color: var(--foreground);
+  font-weight: 600;
+}
+
+.product {
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .section {
+    padding: 64px 18px;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .card {
+    padding: 24px;
+  }
+}
+
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 24px;
+  margin-top: 42px;
+}
+
+.pages {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.arrow,
+.pageButton {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-width: 42px;
+  height: 42px;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--foreground);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.arrow:hover:not(:disabled),
+.pageButton:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.activePage {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: #fff;
+}
+
+.activePage:hover {
+  background: var(--primary-dark);
+  color: #fff;
+}
+
+.arrow:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+@media (max-width: 480px) {
+  .pagination {
+    gap: 10px;
+  }
+
+  .arrow {
+    min-width: auto;
+    padding: 0 9px;
+    font-size: 13px;
+  }
+
+  .pages {
+    gap: 5px;
+  }
+
+  .pageButton {
+    min-width: 36px;
+    height: 38px;
+  }
+}

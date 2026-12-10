@@ -39,8 +39,8 @@ export default function Gift() {
   <Image
     src="/images/gift-box.png"
     alt="Подарункова коробка з червоною стрічкою"
-    width={300}
-    height={300}
+    width={200}
+    height={200}
     className={styles.giftImage}
   />
 

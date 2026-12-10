@@ -20,10 +20,9 @@
 }
 
 .logo {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  flex-shrink: 0;
+  display: block;
+  width: 100px;
+  height: auto;
 }
 
 .logoMark {

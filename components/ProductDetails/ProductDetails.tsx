@@ -1,4 +1,4 @@
-
+import Image from "next/image";
 import Link from "next/dist/client/link";
 import styles from "./ProductDetails.module.css";
 
@@ -33,7 +33,13 @@ export default function ProductDetails() {
         </div>
 
         <div className={styles.imageWrapper}>
-          <p>Тут буде фотографія ORTEK MIX (6)</p>
+          <Image
+            src="/images/ortek-mix-6.webp"
+            alt="ORTEK MIX (6)"
+            width={400}
+            height={300}
+            className={styles.image}
+          />
         </div>
       </div>
     </section>

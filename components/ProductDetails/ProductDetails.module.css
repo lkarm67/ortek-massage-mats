@@ -95,6 +95,11 @@
   text-align: center;
 }
 
+.imageWrapper image {
+  max-width: 100%;
+  height: auto;
+}
+
 @media (max-width: 768px) {
   .details {
     padding: 56px 20px;

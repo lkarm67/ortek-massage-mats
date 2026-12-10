@@ -6,6 +6,8 @@ import ProductCatalog from "@/components/ProductCatalog/ProductCatalog";
 import ProductDetails from "@/components/ProductDetails/ProductDetails";
 import Exercises from "@/components/Exercises/Exercises";
 import Gift from "@/components/Gift/Gift";
+import Reviews from "@/components/Reviews/Reviews";
+import FAQ from "@/components/FAQ/FAQ";
 
 export default function Home() {
   return (
@@ -18,6 +20,8 @@ export default function Home() {
         <ProductCatalog />
         <Exercises />
         <Gift />
+        <Reviews />
+        <FAQ />
       </main>
     </>
   );

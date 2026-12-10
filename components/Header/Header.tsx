@@ -1,5 +1,6 @@
 
 import styles from "./Header.module.css";
+import Image from "next/image";
 
 const navigation = [
   { label: "Переваги", href: "#benefits" },
@@ -13,13 +14,14 @@ export default function Header() {
   return (
     <header className={styles.header}>
       <div className={styles.container}>
-        <a href="#home" className={styles.logo} aria-label="ORTEK — на головну">
-          <span className={styles.logoMark}>O</span>
-          <span className={styles.logoText}>
-            <strong>ORTEK</strong>
-            <small>масажні килимки</small>
-          </span>
-        </a>
+        <Image
+          src="/images/logo_header.png"
+          alt="Logo"
+          width={100}
+          height={50}
+          className={styles.logo}
+          priority
+        />
 
         <nav className={styles.nav} aria-label="Головна навігація">
           {navigation.map((item) => (
