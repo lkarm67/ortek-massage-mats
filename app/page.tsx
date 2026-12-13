@@ -8,6 +8,7 @@ import Exercises from "@/components/Exercises/Exercises";
 import Gift from "@/components/Gift/Gift";
 import Reviews from "@/components/Reviews/Reviews";
 import FAQ from "@/components/FAQ/FAQ";
+import ContactForm from "@/components/ContactForm/ContactForm";
 
 export default function Home() {
   return (
@@ -22,6 +23,7 @@ export default function Home() {
         <Gift />
         <Reviews />
         <FAQ />
+        <ContactForm />
       </main>
     </>
   );

@@ -1,4 +1,7 @@
 
+"use client";
+
+import { useState } from "react";
 import styles from "./FAQ.module.css";
 
 const questions = [
@@ -35,6 +38,14 @@ const questions = [
 ];
 
 export default function FAQ() {
+  const [openIndex, setOpenIndex] = useState<number | null>(null);
+
+  const toggleQuestion = (index: number) => {
+    setOpenIndex((currentIndex) =>
+      currentIndex === index ? null : index
+    );
+  };
+
   return (
     <section className={styles.section} id="faq">
       <div className={styles.container}>
@@ -52,20 +63,36 @@ export default function FAQ() {
         </div>
 
         <div className={styles.list}>
-          {questions.map((item, index) => (
-            <details className={styles.item} key={index}>
-              <summary className={styles.question}>
-                <span>{item.question}</span>
-                <span className={styles.icon} aria-hidden="true">
-                  +
-                </span>
-              </summary>
+          {questions.map((item, index) => {
+            const isOpen = openIndex === index;
 
-              <div className={styles.answer}>
-                <p>{item.answer}</p>
+            return (
+              <div className={styles.item} key={index}>
+                <button
+                  type="button"
+                  className={styles.question}
+                  onClick={() => toggleQuestion(index)}
+                  aria-expanded={isOpen}
+                  aria-controls={`faq-answer-${index}`}
+                >
+                  <span>{item.question}</span>
+
+                  <span className={styles.icon} aria-hidden="true">
+                    {isOpen ? "−" : "+"}
+                  </span>
+                </button>
+
+                {isOpen && (
+                  <div
+                    className={styles.answer}
+                    id={`faq-answer-${index}`}
+                  >
+                    <p>{item.answer}</p>
+                  </div>
+                )}
               </div>
-            </details>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>
