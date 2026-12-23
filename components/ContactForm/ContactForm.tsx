@@ -7,9 +7,15 @@ import styles from "./ContactForm.module.css";
 
 type ContactMethod = "telegram" | "viber" | "whatsapp";
 
-export default function ContactForm() {
+type ContactFormProps = {
+  initialProduct?: string;
+};
+
+export default function ContactForm({
+  initialProduct = "",
+}: ContactFormProps) {
   const [name, setName] = useState("");
-  const [product, setProduct] = useState("");
+  const [product, setProduct] = useState(initialProduct);
   const [contactMethod, setContactMethod] =
     useState<ContactMethod>("telegram");
   const [contact, setContact] = useState("");

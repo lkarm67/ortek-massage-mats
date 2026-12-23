@@ -25,9 +25,9 @@ export default function ProductCard({ product }: ProductCardProps) {
         <p className={styles.description}>{product.description}</p>
 
         <ul className={styles.features}>
-          {product.features.map((feature) => (
-            <li key={feature}>{feature}</li>
-          ))}
+          {product.benefits.slice(0, 3).map((benefit) => (
+            <li key={benefit.title}>{benefit.title}</li>
+        ))}
         </ul>
 
         <Link 
