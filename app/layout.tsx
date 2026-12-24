@@ -20,7 +20,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="uk" className={geist.variable}>
+    <html lang="uk" data-scroll-behavior="smooth" className={geist.variable}>
       <body>{children}</body>
     </html>
   );

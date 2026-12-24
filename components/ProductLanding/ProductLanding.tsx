@@ -2,14 +2,15 @@
 import Image from "next/image";
 import Link from "next/link";
 import { products, type Product } from "@/data/products";
+import ProductHeader from "../ProductHeader/ProductHeader";
 import ContactForm from "../ContactForm/ContactForm";
+import Reviews from "../Reviews/Reviews";
+import FAQ from "../FAQ/FAQ";
 import styles from "./ProductLanding.module.css";
 
 type ProductLandingProps = {
   product: Product;
 };
-
-const productImages = "/images/products/ortek-mix-6";
 
 export default function ProductLanding({
   product,
@@ -18,9 +19,21 @@ export default function ProductLanding({
     product.relatedProducts.includes(item.slug)
   );
 
+  const specificationRows = [
+    ["Бренд", product.specifications.brand],
+    ["Матеріал", product.specifications.material],
+    ["Розмір пазла", product.specifications.moduleSize],
+    ["Вага нетто", product.specifications.weight],
+    ["Розмір упаковки", product.specifications.packageSize],
+    ["Країна виробництва", product.specifications.country],
+    ["Гарантія", product.specifications.warranty],
+  ] as const;
+
   return (
     <main className={styles.page}>
-      {/* Навігація */}
+      <ProductHeader />
+
+      {/* Навігаційний шлях */}
       <div className={styles.breadcrumb}>
         <Link href="/">Головна</Link>
         <span>/</span>
@@ -40,7 +53,9 @@ export default function ProductLanding({
         </div>
 
         <div className={styles.heroContent}>
-          <p className={styles.eyebrow}>ORTEK · Масажні килимки</p>
+          <p className={styles.eyebrow}>
+            ORTEK · Масажні килимки
+          </p>
 
           <h1>{product.name}</h1>
 
@@ -53,91 +68,103 @@ export default function ProductLanding({
           <p className={styles.priceNote}>Роздрібна ціна</p>
 
           <a href="#contact" className={styles.primaryButton}>
-            Замовити
+            Залишити заявку
           </a>
 
-          <p className={styles.heroNote}>Для дітей і дорослих</p>
+          <p className={styles.heroNote}>
+            Для дітей і дорослих
+          </p>
         </div>
       </section>
 
-      {/* Про масажний килимок */}
-      <section className={styles.section}>
+      {/* Про килимок */}
+      <section className={styles.section} id="about">
         <div className={styles.container}>
-          <h2>Про масажний килимок</h2>
+          {/* Блок 1. Опис килимка */}
+          <div className={styles.aboutBlock}>
+            <h2>Про масажний килимок</h2>
 
-          <div className={styles.imageTextRow}>
-            <div className={styles.imageTextContent}>
-              <p className={styles.description}>
-                {product.description}
-              </p>
+            <div className={styles.imageTextRow}>
+              <div className={styles.imageTextContent}>
+                <p className={styles.description}>
+                  {product.description}
+                </p>
+              </div>
+
+              {product.sectionImages?.about && (
+                <div className={styles.sectionImage}>
+                  <Image
+                    src={product.sectionImages.about}
+                    alt={`${product.name} — загальний вигляд`}
+                    width={600}
+                    height={500}
+                  />
+                </div>
+              )}
             </div>
+          </div>
 
-            <div className={styles.sectionImage}>
-              <Image
-                src={`${productImages}/6-pazzles-round.webp`}
-                alt="Масажні пазли ORTEK — шість елементів"
-                width={600}
-                height={500}
-              />
+          {/* Блок 2. Переваги */}
+          <div className={styles.aboutBlock}>
+            <h2>Переваги килимка</h2>
+
+            <div className={styles.cardGrid}>
+              {product.benefits.map((benefit, index) => (
+                <article
+                  className={styles.card}
+                  key={benefit.title}
+                >
+                  <span className={styles.cardNumber}>
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+
+                  <h3>{benefit.title}</h3>
+                  <p>{benefit.description}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+
+          {/* Блок 3. Вплив на стопи */}
+          <div className={styles.aboutLastBlock}>
+            <h2>Як килимок впливає на стопи</h2>
+
+            <div
+              className={`${styles.imageTextRow} ${styles.imageLeft}`}
+            >
+              {product.sectionImages?.effects && (
+                <div className={styles.sectionImage}>
+                  <Image
+                    src={product.sectionImages.effects}
+                    alt="Заняття на масажному килимку ORTEK"
+                    width={600}
+                    height={500}
+                  />
+                </div>
+              )}
+
+              <div className={styles.imageTextContent}>
+                <ul className={styles.checkList}>
+                  {product.effects.map((effect, index) => (
+                    <li key={index}>{effect}</li>
+                  ))}
+                </ul>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Переваги */}
-      <section className={styles.sectionAlt}>
+      {/* Кому підходить */}
+      <section className={styles.sectionAlt} id="suitable">
         <div className={styles.container}>
-          <h2>Переваги килимка</h2>
+          <h2>Кому підходить</h2>
+
+          <h3>Показання до застосування</h3>
 
           <div className={styles.cardGrid}>
-            {product.benefits.map((benefit, index) => (
-              <article className={styles.card} key={index}>
-                <span className={styles.cardNumber}>
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-
-                <h3>{benefit.title}</h3>
-                <p>{benefit.description}</p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Як килимок впливає на стопи */}
-      <section className={styles.section}>
-        <div className={styles.container}>
-          <h2>Як килимок впливає на стопи</h2>
-
-          <div className={`${styles.imageTextRow} ${styles.imageLeft}`}>
-            <div className={styles.sectionImage}>
-              <Image
-                src={`${productImages}/ortek-6-child-legs.jpg`}
-                alt="Дитячі ноги на масажному килимку ORTEK"
-                width={600}
-                height={500}
-              />
-            </div>
-
-            <div className={styles.imageTextContent}>
-              <ul className={styles.checkList}>
-                {product.effects.map((effect, index) => (
-                  <li key={index}>{effect}</li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Показання та протипоказання */}
-      <section className={styles.sectionAlt}>
-        <div className={styles.container}>
-          <h2>Показання до застосування</h2>
-
-          <div className={styles.cardGrid}>
-            {product.indications.map((item, index) => (
-              <article className={styles.card} key={index}>
+            {product.indications.map((item) => (
+              <article className={styles.card} key={item.title}>
                 <h3>{item.title}</h3>
                 <p>{item.description}</p>
               </article>
@@ -147,10 +174,10 @@ export default function ProductLanding({
           <p className={styles.disclaimer}>
             Застосування килимка при порушеннях розвитку стоп
             не замінює консультації лікаря та індивідуально
-            підібраного комплексу лікувальних вправ.
+            підібраного комплексу вправ.
           </p>
 
-          <h2>Протипоказання</h2>
+          <h3>Протипоказання</h3>
 
           <ul className={styles.warningList}>
             {product.contraindications.map((item, index) => (
@@ -160,44 +187,44 @@ export default function ProductLanding({
         </div>
       </section>
 
-      {/* Текстури */}
-      <section className={styles.section}>
+      {/* Рельєфи */}
+      <section className={styles.section} id="reliefs">
         <div className={styles.container}>
-          <h2>Шість фактур — три рівні жорсткості</h2>
+          <h2>Різноманітність масажних рельєфів</h2>
 
           <p className={styles.description}>
             У комплекті поєднані м&apos;які, середні та жорсткі
-            рельєфні поверхні. Кожна фактура має свої особливості.
+            рельєфні поверхні. Кожна має свої особливості.
           </p>
 
-          <div className={styles.textureGrid}>
-            {product.textures.map((texture) => (
+          <div className={styles.reliefGrid}>
+            {product.reliefs.map((relief) => (
               <article
-                className={styles.textureCard}
-                key={texture.name}
+                className={styles.reliefCard}
+                key={relief.name}
               >
-                <div className={styles.textureImage}>
+                <div className={styles.reliefImage}>
                   <Image
-                    src={texture.image}
-                    alt={`Масажний пазл ORTEK «${texture.name}»`}
+                    src={relief.image}
+                    alt={`Масажний пазл ORTEK «${relief.name}»`}
                     fill
                     sizes="(min-width: 1024px) 25vw, (min-width: 678px) 33vw, 50vw"
                   />
                 </div>
 
-                <div className={styles.textureContent}>
-                  <h3>{texture.name}</h3>
+                <div className={styles.reliefContent}>
+                  <h3>{relief.name}</h3>
 
                   <span
                     className={`${styles.hardness} ${
-                      styles[texture.hardness]
+                      styles[relief.hardness]
                     }`}
                   >
-                    {texture.hardness === "soft"
+                    {relief.hardness === "soft"
                       ? "М'яка"
-                      : texture.hardness === "medium"
-                      ? "Середня"
-                      : "Жорстка"}
+                      : relief.hardness === "medium"
+                        ? "Середня"
+                        : "Жорстка"}
                   </span>
                 </div>
               </article>
@@ -206,29 +233,26 @@ export default function ProductLanding({
         </div>
       </section>
 
-      {/* Характеристики, комплектація та упаковка */}
-      <section className={styles.sectionAlt}>
+      {/* Характеристики та комплектація */}
+      <section
+        className={styles.sectionAlt}
+        id="specifications"
+      >
         <div className={styles.container}>
           <h2>Характеристики та комплектація</h2>
 
           <div className={styles.specificationsLayout}>
             <div className={styles.specifications}>
-              {[
-                ["Бренд", product.specifications.brand],
-                ["Матеріал", product.specifications.material],
-                ["Розмір пазла", product.specifications.moduleSize],
-                ["Вага нетто", product.specifications.weight],
-                ["Розмір упаковки", product.specifications.packageSize],
-                ["Країна виробництва", product.specifications.country],
-                ["Гарантія", product.specifications.warranty],
-              ].map(([label, value]) => (
+              {specificationRows.map(([label, value]) => (
                 <div className={styles.specRow} key={label}>
                   <span>{label}</span>
                   <strong>{value}</strong>
                 </div>
               ))}
 
-              <h3 className={styles.packageTitle}>Комплектація</h3>
+              <h3 className={styles.packageTitle}>
+                Комплектація
+              </h3>
 
               <ul className={styles.checkList}>
                 {product.packageContents.map((item, index) => (
@@ -237,108 +261,127 @@ export default function ProductLanding({
               </ul>
             </div>
 
-            <div className={styles.packagePhotos}>
-              <figure>
-                <Image
-                  src={`${productImages}/box-face.webp`}
-                  alt="Передня сторона коробки ORTEK Пазли Мікс"
-                  width={500}
-                  height={500}
-                />
-                <figcaption>Передня сторона упаковки</figcaption>
-              </figure>
+            {product.sectionImages?.package &&
+              product.sectionImages.package.length > 0 && (
+                <div className={styles.packagePhotos}>
+                  {product.sectionImages.package.map(
+                    (image, index) => (
+                      <figure key={image}>
+                        <Image
+                          src={image}
+                          alt={`${product.name} — упаковка, фото ${index + 1}`}
+                          width={500}
+                          height={500}
+                        />
 
-              <figure>
-                <Image
-                  src={`${productImages}/box-back.webp`}
-                  alt="Задня сторона коробки ORTEK Пазли Мікс"
-                  width={500}
-                  height={500}
-                />
-                <figcaption>Задня сторона упаковки</figcaption>
-              </figure>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Комплекс вправ */}
-      <section className={styles.section}>
-        <div className={styles.container}>
-          <h2>Комплекс вправ</h2>
-
-          <p className={styles.description}>
-            Використовуйте різні поверхні килимка для
-            виконання комплексу рухових вправ.
-          </p>
-
-          <div className={styles.exerciseGrid}>
-            {product.exercises.map((exercise, index) => (
-              <article className={styles.exercise} key={index}>
-                <span>{index + 1}</span>
-
-                <div>
-                  <h3>{exercise.name}</h3>
-                  <p>
-                    {exercise.duration || exercise.repetitions}
-                  </p>
+                        <figcaption>
+                          {index === 0
+                            ? "Передня сторона упаковки"
+                            : index === 1
+                              ? "Задня сторона упаковки"
+                              : `Упаковка — фото ${index + 1}`}
+                        </figcaption>
+                      </figure>
+                    )
+                  )}
                 </div>
-              </article>
-            ))}
-          </div>
-
-          <div className={styles.videoWrapper}>
-            <iframe
-              src={product.video.url}
-              title={product.video.title}
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              allowFullScreen
-            />
+              )}
           </div>
         </div>
       </section>
 
-      {/* Рекомендації щодо занять */}
-      <section className={styles.sectionAlt}>
+      {/* Вправи, відео та рекомендації */}
+      <section className={styles.section} id="exercises">
         <div className={styles.container}>
-          <h2>Рекомендації щодо занять</h2>
+          {/* Блок 1. Комплекс вправ */}
+          <div className={styles.exerciseBlock}>
+            <h2>Комплекс вправ</h2>
 
-          <div className={styles.imageTextRow}>
-            <div className={styles.imageTextContent}>
-              <ul className={styles.checkList}>
-                {product.usageRecommendations.map((item, index) => (
-                  <li key={index}>{item}</li>
-                ))}
-              </ul>
+            <p className={styles.description}>
+              Використовуйте різні поверхні килимка для
+              виконання комплексу рухових вправ.
+            </p>
+
+            <div className={styles.exerciseGrid}>
+              {product.exercises.map((exercise, index) => (
+                <article className={styles.exercise} key={index}>
+                  <span>{index + 1}</span>
+
+                  <div>
+                    <h3>{exercise.name}</h3>
+                    <p>
+                      {exercise.duration || exercise.repetitions}
+                    </p>
+                  </div>
+                </article>
+              ))}
             </div>
+          </div>
 
-            <div className={styles.sectionImage}>
-              <Image
-                src={`${productImages}/girl-6-pazzles.jpg`}
-                alt="Дівчинка виконує вправи на масажних пазлах ORTEK"
-                width={600}
-                height={500}
+          {/* Блок 2. Відео */}
+          <div className={styles.videoBlock}>
+            <div className={styles.videoWrapper}>
+              <iframe
+                src={product.video.url}
+                title={product.video.title}
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowFullScreen
               />
             </div>
           </div>
+
+          {/* Блок 3. Рекомендації */}
+          <div className={styles.recommendationsBlock}>
+            <h3 className={styles.recommendationsTitle}>
+              Рекомендації щодо занять
+            </h3>
+
+            <div className={styles.imageTextRow}>
+              <div className={styles.imageTextContent}>
+                <ul className={styles.checkList}>
+                  {product.usageRecommendations.map(
+                    (item, index) => (
+                      <li key={index}>{item}</li>
+                    )
+                  )}
+                </ul>
+              </div>
+
+              {product.sectionImages?.recommendations && (
+                <div className={styles.sectionImage}>
+                  <Image
+                    src={product.sectionImages.recommendations}
+                    alt="Виконання вправ на масажних пазлах ORTEK"
+                    width={600}
+                    height={500}
+                  />
+                </div>
+              )}
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* Додаткова інформація */}
+      {/* Особливості цього комплекту */}
       {product.additionalInfo.length > 0 && (
-        <section className={styles.sectionAlt}>
+        <section
+          className={styles.sectionAlt}
+          id="additional-info"
+        >
           <div className={styles.container}>
-            <h2>Додаткова інформація</h2>
+            <h2>Особливості цього комплекту</h2>
 
             <div className={styles.additionalInfoLayout}>
-              <div className={styles.additionalInfoImage}>
-                <Image
-                  src={`${productImages}/pazzles-stack.webp`}
-                  alt="Складені масажні пазли ORTEK"
-                  width={600}
-                  height={500}
-                />
-              </div>
+              {product.sectionImages?.additionalInfo && (
+                <div className={styles.additionalInfoImage}>
+                  <Image
+                    src={product.sectionImages.additionalInfo}
+                    alt={`${product.name} — особливості комплекту`}
+                    width={600}
+                    height={500}
+                  />
+                </div>
+              )}
 
               <div className={styles.additionalInfoContent}>
                 <ul className={styles.checkList}>
@@ -346,30 +389,26 @@ export default function ProductLanding({
                     <li key={index}>{item}</li>
                   ))}
                 </ul>
-
-                <h3>Інші варіанти масажних пазлів ORTEK</h3>
-
-                <p>
-                  Окрім представленого комплекту, доступні:
-                </p>
-
-                <ul className={styles.checkList}>
-                  <li>Комплекти в пастельних тонах.</li>
-                  <li>
-                    Набори з 8, 9, 10, 12, 14, 16, 18, 20, 21,
-                    24 та 25 пазлів.
-                  </li>
-                  <li>Пазли із секторними елементами, з візерунками,  з півсферами.</li>
-                </ul>
               </div>
             </div>
           </div>
         </section>
       )}
 
+      {/* Відгуки */}
+      <div id="reviews">
+        <Reviews />
+      </div>
+
+      {/* Часті запитання */}
+      <FAQ productQuestions={product.faq} />
+
       {/* Інші товари */}
       {relatedProducts.length > 0 && (
-        <section className={styles.section}>
+        <section
+          className={styles.section}
+          id="other-products"
+        >
           <div className={styles.container}>
             <h2>Інші масажні килимки ORTEK</h2>
 
@@ -381,8 +420,6 @@ export default function ProductLanding({
 
                   <Link
                     href={`/products/${item.slug}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
                     className={styles.textLink}
                   >
                     Детальніше →
@@ -394,14 +431,18 @@ export default function ProductLanding({
         </section>
       )}
 
-      {/* Форма замовлення */}
-      <ContactForm initialProduct={product.slug} />
+      {/* Форма заявки */}
+      <div id="contact">
+        <ContactForm initialProduct={product.slug} />
+      </div>
 
       {/* Підвал */}
       <footer className={styles.footer}>
         <Link href="/">ORTEK — масажні килимки</Link>
+
         <p>
-          Інформація про товари та характеристики наведена для ознайомлення.
+          Інформація про товари та характеристики наведена для
+          ознайомлення.
         </p>
       </footer>
     </main>

@@ -37,7 +37,7 @@ export default function Gift() {
 
         <div className={styles.preview}>
   <Image
-    src="/images/gift-box.png"
+    src="/images/gift/gift-box.png"
     alt="Подарункова коробка з червоною стрічкою"
     width={200}
     height={200}

@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState } from "react";
+import { useId, useState } from "react";
 import { products } from "@/data/products";
 import styles from "./ContactForm.module.css";
 
@@ -14,6 +14,8 @@ type ContactFormProps = {
 export default function ContactForm({
   initialProduct = "",
 }: ContactFormProps) {
+  const formId = useId().replace(/:/g, "");
+
   const [name, setName] = useState("");
   const [product, setProduct] = useState(initialProduct);
   const [contactMethod, setContactMethod] =
@@ -163,10 +165,14 @@ export default function ContactForm({
 
         <form className={styles.form} onSubmit={handleSubmit}>
           <div className={styles.field}>
-            <label htmlFor="name">Ваше ім&apos;я *</label>
+            <label htmlFor={`${formId}-name`}>
+              Ваше ім&apos;я *
+            </label>
             <input
-              id="name"
+              id={`${formId}-name`}
+              name="name"
               type="text"
+              autoComplete="name"
               placeholder="Як до вас звертатися?"
               value={name}
               onChange={(e) => {
@@ -178,9 +184,13 @@ export default function ContactForm({
           </div>
 
           <div className={styles.field}>
-            <label htmlFor="product">Оберіть товар *</label>
+            <label htmlFor={`${formId}-product`}>
+              Оберіть товар *
+            </label>
             <select
-              id="product"
+              id={`${formId}-product`}
+              name="product"
+              autoComplete="off"
               value={product}
               onChange={(e) => {
                 setProduct(e.target.value);
@@ -198,11 +208,13 @@ export default function ContactForm({
           </div>
 
           <div className={styles.field}>
-            <label htmlFor="contactMethod">
+            <label htmlFor={`${formId}-contactMethod`}>
               Як вам зручніше відповісти? *
             </label>
             <select
-              id="contactMethod"
+              id={`${formId}-contactMethod`}
+              name="contactMethod"
+              autoComplete="off"
               value={contactMethod}
               onChange={(e) =>
                 handleMethodChange(e.target.value as ContactMethod)
@@ -215,7 +227,7 @@ export default function ContactForm({
           </div>
 
           <div className={styles.field}>
-            <label htmlFor="contact">
+            <label htmlFor={`${formId}-contact`}>
               {contactLabels[contactMethod]} *
             </label>
 
@@ -223,9 +235,11 @@ export default function ContactForm({
               <div className={styles.phoneInput}>
                 <span className={styles.phonePrefix}>+380</span>
                 <input
-                  id="contact"
+                  id={`${formId}-contact`}
+                  name="contact"
                   type="tel"
                   inputMode="numeric"
+                  autoComplete="tel-national"
                   placeholder={contactPlaceholders[contactMethod]}
                   value={contact.startsWith("+380") ? contact.slice(4) : ""}
                   onChange={(e) => handleContactChange(e.target.value)}
@@ -234,8 +248,10 @@ export default function ContactForm({
               </div>
             ) : (
               <input
-                id="contact"
+                id={`${formId}-contact`}
+                name="contact"
                 type="text"
+                autoComplete="off"
                 placeholder={contactPlaceholders[contactMethod]}
                 value={contact}
                 onChange={(e) => handleContactChange(e.target.value)}
@@ -245,12 +261,14 @@ export default function ContactForm({
           </div>
 
           <div className={styles.field}>
-            <label htmlFor="email">
+            <label htmlFor={`${formId}-email`}>
               Електронна пошта (необов&apos;язково)
             </label>
             <input
-              id="email"
+              id={`${formId}-email`}
+              name="email"
               type="email"
+              autoComplete="email"
               placeholder="example@email.com"
               value={email}
               onChange={(e) => {
@@ -261,9 +279,13 @@ export default function ContactForm({
           </div>
 
           <div className={styles.field}>
-            <label htmlFor="comment">Коментар до замовлення</label>
+            <label htmlFor={`${formId}-comment`}>
+              Коментар до замовлення
+            </label>
             <textarea
-              id="comment"
+              id={`${formId}-comment`}
+              name="comment"
+              autoComplete="off"
               placeholder="Ваші запитання або побажання (необов'язково)"
               value={comment}
               onChange={(e) => setComment(e.target.value)}
@@ -275,6 +297,7 @@ export default function ContactForm({
             <label className={styles.checkboxLabel}>
               <input
                 type="checkbox"
+                name="marketingConsent"
                 checked={marketingConsent}
                 onChange={(e) => setMarketingConsent(e.target.checked)}
               />

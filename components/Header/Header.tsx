@@ -15,7 +15,7 @@ export default function Header() {
     <header className={styles.header}>
       <div className={styles.container}>
         <Image
-          src="/images/logo_header.png"
+          src="/images/common/logo_header.png"
           alt="Logo"
           width={100}
           height={50}

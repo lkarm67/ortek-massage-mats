@@ -1,29 +1,28 @@
-
 "use client";
 
 import { useState } from "react";
 import styles from "./FAQ.module.css";
 
-const questions = [
-  {
-    question: "Що входить до набору ORTEK MIX (6)?",
-    answer:
-      "Набір складається із шести пазлів із різними рельєфними поверхнями: Травка, Галька, Гриби, Їжачки, Шипи та Шишки. Розмір одного пазла — 26 × 26 см.",
-  },
-  {
-    question: "Чим відрізняються поверхні пазлів?",
-    answer:
-      "У наборі є три рівні жорсткості. Травка, Галька та Гриби — м'які поверхні; Їжачки — середньої жорсткості; Шипи та Шишки — тверді. Різноманітність рельєфів допомагає урізноманітнити заняття.",
-  },
+type FAQItem = {
+  question: string;
+  answer: string;
+};
+
+type FAQProps = {
+  productQuestions?: FAQItem[];
+};
+
+// Загальні запитання для всіх товарів
+const generalQuestions: FAQItem[] = [
   {
     question: "Чи підходить масажний килимок дітям і дорослим?",
     answer:
-      "Килимки ORTEK призначені для дітей і дорослих. Під час вибору набору враховуйте особливості користувача та рекомендації фахівця, якщо вони потрібні.",
+      "Килимки ORTEK призначені для дітей і дорослих. Під час вибору набору враховуйте вік, індивідуальні особливості та рекомендації фахівця, якщо вони потрібні.",
   },
   {
     question: "Як займатися на масажному килимку?",
     answer:
-      "Можна використовувати килимок для рухливих ігор та вправ. На сторінці є відео з прикладами вправ, а до покупки додається подарунковий PDF-комплект ілюстрованих карток.",
+      "Килимок можна використовувати для рухливих ігор, ходьби та вправ для стоп. Інтенсивність і тривалість занять варто підбирати відповідно до віку та індивідуальних особливостей.",
   },
   {
     question: "Чи замінює масажний килимок консультацію або лікування?",
@@ -37,8 +36,15 @@ const questions = [
   },
 ];
 
-export default function FAQ() {
+export default function FAQ({
+  productQuestions = [],
+}: FAQProps) {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
+
+  const questions = [
+    ...generalQuestions,
+    ...productQuestions,
+  ];
 
   const toggleQuestion = (index: number) => {
     setOpenIndex((currentIndex) =>
@@ -65,19 +71,28 @@ export default function FAQ() {
         <div className={styles.list}>
           {questions.map((item, index) => {
             const isOpen = openIndex === index;
+            const answerId = `faq-answer-${index}`;
 
             return (
-              <div className={styles.item} key={index}>
+              <div
+                className={`${styles.item} ${
+                  isOpen ? styles.itemOpen : ""
+                }`}
+                key={`${item.question}-${index}`}
+              >
                 <button
                   type="button"
                   className={styles.question}
                   onClick={() => toggleQuestion(index)}
                   aria-expanded={isOpen}
-                  aria-controls={`faq-answer-${index}`}
+                  aria-controls={answerId}
                 >
                   <span>{item.question}</span>
 
-                  <span className={styles.icon} aria-hidden="true">
+                  <span
+                    className={styles.icon}
+                    aria-hidden="true"
+                  >
                     {isOpen ? "−" : "+"}
                   </span>
                 </button>
@@ -85,7 +100,7 @@ export default function FAQ() {
                 {isOpen && (
                   <div
                     className={styles.answer}
-                    id={`faq-answer-${index}`}
+                    id={answerId}
                   >
                     <p>{item.answer}</p>
                   </div>

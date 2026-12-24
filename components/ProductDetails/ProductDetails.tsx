@@ -34,7 +34,7 @@ export default function ProductDetails() {
 
         <div className={styles.imageWrapper}>
           <Image
-            src="/images/ortek-mix-6.webp"
+            src="/images/products/ortek-mix-6/main.webp"
             alt="ORTEK MIX (6)"
             width={400}
             height={300}
