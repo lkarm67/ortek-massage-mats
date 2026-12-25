@@ -396,9 +396,7 @@ export default function ProductLanding({
       )}
 
       {/* Відгуки */}
-      <div id="reviews">
-        <Reviews />
-      </div>
+      <Reviews />
 
       {/* Часті запитання */}
       <FAQ productQuestions={product.faq} />
@@ -432,9 +430,7 @@ export default function ProductLanding({
       )}
 
       {/* Форма заявки */}
-      <div id="contact">
-        <ContactForm initialProduct={product.slug} />
-      </div>
+      <ContactForm initialProduct={product.slug} />
 
       {/* Підвал */}
       <footer className={styles.footer}>

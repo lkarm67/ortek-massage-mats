@@ -27,7 +27,7 @@
 
 .section,
 .sectionAlt {
-  padding: 48px 0;
+  padding: 32px 0;
 }
 
 .section {
@@ -90,7 +90,6 @@
   gap: 28px;
   align-items: center;
   max-width: 1200px;
-  margin: 0 auto;
   padding: 12px 18px 48px;
 }
 
@@ -657,7 +656,7 @@
 
   .section,
   .sectionAlt {
-    padding: 64px 0;
+    padding: 38px 0;
   }
 
   .section h2,
@@ -785,17 +784,13 @@
 ========================================= */
 
 @media (min-width: 1024px) {
-  .page {
-    padding-top: 82px;
-  }
-
   .container {
     padding: 0 32px;
   }
 
   .section,
   .sectionAlt {
-    padding: 78px 0;
+    padding: 42px 0;
   }
 
   .section h2,
@@ -804,7 +799,7 @@
   }
 
   .breadcrumb {
-    padding-top: 96px;
+    padding: 96px 18px 10px;
   }
 
   .hero {

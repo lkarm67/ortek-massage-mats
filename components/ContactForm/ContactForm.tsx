@@ -2,6 +2,7 @@
 "use client";
 
 import { useId, useState } from "react";
+import type { SubmitEvent } from "react";
 import { products } from "@/data/products";
 import styles from "./ContactForm.module.css";
 
@@ -60,14 +61,26 @@ export default function ContactForm({
     setMessage("");
   };
 
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
 
     if (isSubmitting) return;
 
-    if (!name.trim() || !product || !contact.trim()) {
+    if (!name.trim()) {
       setIsError(true);
-      setMessage("Будь ласка, заповніть усі обов'язкові поля.");
+      setMessage("Будь ласка, введіть ваше ім'я.");
+      return;
+    }
+
+    if (!product) {
+      setIsError(true);
+      setMessage("Будь ласка, оберіть товар.");
+      return;
+    }
+
+    if (!contact.trim()) {
+      setIsError(true);
+      setMessage("Будь ласка, вкажіть контакт для зв'язку.");
       return;
     }
 
@@ -163,7 +176,11 @@ export default function ContactForm({
           </p>
         </div>
 
-        <form className={styles.form} onSubmit={handleSubmit}>
+        <form
+          className={styles.form}
+          onSubmit={handleSubmit}
+          noValidate
+        >
           <div className={styles.field}>
             <label htmlFor={`${formId}-name`}>
               Ваше ім&apos;я *

@@ -1,36 +1,41 @@
+
 .section {
-  padding: 56px 18px;
-  background: var(--surface);
+  scroll-margin-top: 0;
+  padding: 32px 0;
+  background: #fff;
 }
 
 .container {
   width: 100%;
-  max-width: 900px;
+  max-width: 1200px;
   margin: 0 auto;
+  padding: 0 18px;
 }
 
 .heading {
-  max-width: 680px;
-  margin: 0 auto 36px;
+  max-width: 850px;
+  margin: 0 auto 28px;
   text-align: center;
 }
 
 .eyebrow {
-  color: var(--primary);
+  color: #47745d;
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 1.4px;
 }
 
 .title {
-  margin: 14px 0 16px;
-  color: var(--foreground);
-  font-size: 28px;
-  line-height: 1.2;
+  margin: 10px 0 12px;
+  color: #315b45;
+  font-size: 27px;
+  line-height: 1.25;
 }
 
 .description {
-  color: var(--muted);
+  max-width: 700px;
+  margin: 0 auto;
+  color: #58665c;
   font-size: 15px;
   line-height: 1.7;
 }
@@ -39,18 +44,20 @@
   display: flex;
   flex-direction: column;
   gap: 12px;
+  max-width: 900px;
+  margin: 0 auto;
 }
 
 .item {
   overflow: hidden;
-  border: 1px solid var(--border);
+  border: 1px solid #e5ebe5;
   border-radius: 12px;
-  background: #fbfaf7;
+  background: #f6f8f5;
   transition: border-color 0.2s ease;
 }
 
 .itemOpen {
-  border-color: var(--primary);
+  border-color: #47745d;
 }
 
 .question {
@@ -63,7 +70,8 @@
   padding: 16px;
   border: none;
   background: transparent;
-  color: var(--foreground);
+  color: #34443a;
+  font-family: inherit;
   font-size: 15px;
   font-weight: 600;
   line-height: 1.5;
@@ -72,7 +80,7 @@
 }
 
 .question:focus-visible {
-  outline: 2px solid var(--primary);
+  outline: 2px solid #47745d;
   outline-offset: -3px;
 }
 
@@ -84,7 +92,7 @@
   height: 30px;
   border-radius: 50%;
   background: #e8eee7;
-  color: var(--primary);
+  color: #315b45;
   font-size: 22px;
   font-weight: 400;
   transition: background 0.2s ease;
@@ -100,7 +108,8 @@
 }
 
 .answer p {
-  color: var(--muted);
+  margin: 0;
+  color: #58665c;
   font-size: 14px;
   line-height: 1.8;
 }
@@ -118,17 +127,22 @@
 }
 
 /* Планшети */
+
 @media (min-width: 678px) {
+  .container {
+    padding: 0 28px;
+  }
+
   .section {
-    padding: 72px 24px;
+    padding: 38px 0;
   }
 
   .heading {
-    margin-bottom: 40px;
+    margin-bottom: 36px;
   }
 
   .title {
-    font-size: 34px;
+    font-size: 32px;
   }
 
   .description {
@@ -155,17 +169,18 @@
 }
 
 /* Десктоп */
+
 @media (min-width: 1024px) {
-  .section {
-    padding: 90px 24px;
+  .container {
+    padding: 0 32px;
   }
 
-  .heading {
-    margin-bottom: 48px;
+  .section {
+    padding: 42px 0;
   }
 
   .title {
-    font-size: 40px;
+    font-size: 36px;
   }
 
   .question {

@@ -1,41 +1,50 @@
 
 .contactSection {
-  padding: 80px 20px;
-  background-color: #f8f6f5;
+  scroll-margin-top: 0;
+  padding: 32px 0;
+  background: #f6f8f5;
 }
 
 .container {
-  max-width: 680px;
+  width: 100%;
+  max-width: 1200px;
   margin: 0 auto;
+  padding: 0 18px;
 }
 
 .heading {
+  max-width: 850px;
+  margin: 0 auto 28px;
   text-align: center;
-  margin-bottom: 36px;
 }
 
 .heading h2 {
-  font-size: 32px;
-  font-weight: 700;
+  margin: 0 0 12px;
   color: #315b45;
-  margin-bottom: 14px;
+  font-size: 27px;
+  font-weight: 700;
+  line-height: 1.25;
 }
 
 .heading p {
-  font-size: 16px;
-  line-height: 1.6;
-  color: #666;
-  max-width: 500px;
+  max-width: 700px;
   margin: 0 auto;
+  color: #58665c;
+  font-size: 15px;
+  line-height: 1.7;
 }
 
 .form {
   display: flex;
   flex-direction: column;
   gap: 22px;
-  padding: 36px;
-  background-color: #fff;
+  width: 100%;
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 24px 18px;
+  border: 1px solid #e5ebe5;
   border-radius: 16px;
+  background: #fff;
   box-shadow: 0 8px 30px rgba(49, 91, 69, 0.08);
 }
 
@@ -46,9 +55,9 @@
 }
 
 .field label {
+  color: #315b45;
   font-size: 15px;
   font-weight: 600;
-  color: #315b45;
 }
 
 .field input,
@@ -59,10 +68,10 @@
   padding: 12px 14px;
   border: 1px solid #dedede;
   border-radius: 8px;
-  background-color: #fff;
-  color: #333;
+  background: #fff;
+  color: #34443a;
   font-family: inherit;
-  font-size: 15px;
+  font-size: 16px;
   outline: none;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
@@ -75,7 +84,7 @@
 .field input:focus,
 .field select:focus,
 .field textarea:focus {
-  border-color: var(--primary);
+  border-color: #47745d;
   box-shadow: 0 0 0 3px rgba(71, 116, 93, 0.12);
 }
 
@@ -98,17 +107,17 @@
 }
 
 .phoneInput:focus-within {
-  border-color: var(--primary);
+  border-color: #47745d;
   box-shadow: 0 0 0 3px rgba(71, 116, 93, 0.12);
 }
 
 .phonePrefix {
   padding: 0 12px;
+  border-right: 1px solid #dedede;
   color: #315b45;
   font-size: 15px;
   font-weight: 600;
   white-space: nowrap;
-  border-right: 1px solid #dedede;
 }
 
 .phoneInput input {
@@ -124,66 +133,7 @@
   box-shadow: none;
 }
 
-/* Кнопка */
-
-.submitButton {
-  width: 100%;
-  min-height: 54px;
-  padding: 14px 20px;
-  border: none;
-  border-radius: 8px;
-  background-color: var(--primary);
-  color: #fff;
-  font-family: inherit;
-  font-size: 16px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background-color 0.2s ease, transform 0.2s ease;
-}
-
-.submitButton:hover {
-  background-color: var(--primary-dark);
-  transform: translateY(-2px);
-}
-
-.submitButton:active {
-  transform: translateY(0);
-}
-
-.submitButton:focus-visible {
-  outline: 3px solid var(--primary);
-  outline-offset: 3px;
-}
-
-/* Повідомлення */
-
-.message {
-  padding: 12px 14px;
-  border-radius: 8px;
-  font-size: 14px;
-  line-height: 1.5;
-}
-
-.error {
-  background-color: #fff0f0;
-  color: #a52a2a;
-}
-
-.success {
-  background-color: #edf5ef;
-  color: #315b45;
-}
-
-/* Примітка */
-
-.privacy {
-  margin: -8px 0 0;
-  color: #888;
-  font-size: 12px;
-  line-height: 1.5;
-  text-align: center;
-}
-
+/* Згода на розсилку */
 
 .consentField {
   display: flex;
@@ -207,48 +157,127 @@
   min-height: 18px;
   flex-shrink: 0;
   margin: 2px 0 0;
-  accent-color: var(--primary);
+  accent-color: #47745d;
   cursor: pointer;
 }
 
 .consentNote {
   margin: 0 0 0 28px;
-  color: #888;
+  color: #788279;
   font-size: 12px;
   line-height: 1.5;
 }
 
-/* Адаптивність */
+/* Кнопка */
 
-@media (max-width: 600px) {
+.submitButton {
+  width: 100%;
+  min-height: 54px;
+  padding: 14px 20px;
+  border: none;
+  border-radius: 8px;
+  background: #47745d;
+  color: #fff;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.submitButton:hover:not(:disabled) {
+  background: #315b45;
+  transform: translateY(-2px);
+}
+
+.submitButton:active {
+  transform: translateY(0);
+}
+
+.submitButton:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.submitButton:focus-visible {
+  outline: 3px solid #47745d;
+  outline-offset: 3px;
+}
+
+/* Повідомлення */
+
+.message {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 8px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.error {
+  background: #fff0f0;
+  color: #a52a2a;
+}
+
+.success {
+  background: #edf5ef;
+  color: #315b45;
+}
+
+/* Примітка */
+
+.privacy {
+  margin: -8px 0 0;
+  color: #788279;
+  font-size: 12px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+/* Планшети */
+
+@media (min-width: 678px) {
+  .container {
+    padding: 0 28px;
+  }
+
   .contactSection {
-    padding: 55px 16px;
+    padding: 38px 0;
   }
 
   .heading {
-    margin-bottom: 26px;
+    margin-bottom: 36px;
   }
 
   .heading h2 {
-    font-size: 26px;
+    font-size: 32px;
   }
 
   .heading p {
-    font-size: 14px;
-  }
-
-  .form {
-    padding: 24px 18px;
-    gap: 19px;
-  }
-
-  .field input,
-  .field select,
-  .field textarea {
     font-size: 16px;
   }
 
-  .submitButton {
-    min-height: 52px;
+  .form {
+    padding: 30px;
+  }
+}
+
+/* Десктоп */
+
+@media (min-width: 1024px) {
+  .container {
+    padding: 0 32px;
+  }
+
+  .contactSection {
+    padding: 42px 0;
+  }
+
+  .heading h2 {
+    font-size: 36px;
+  }
+
+  .form {
+    padding: 36px;
   }
 }
